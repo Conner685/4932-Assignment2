@@ -1,3 +1,4 @@
+#include <fstream>
 #include <iostream>
 #include <vector>
 
@@ -68,13 +69,30 @@ int main() {
         }
     }
 
+    std::ofstream outFile("output_block.pgm");
+    if (!outFile) {
+        std::cerr << "Error creating image file" << std::endl;
+        return 1;
+    }
+
+    outFile << "P2\n";
+    outFile << "8 8\n";
+    outFile << "255\n";
+
     for (int i = 0; i < 8; ++i) {
         for (int j = 0; j < 8; ++j) {
-            idct[i][j] += 128;
-            std::cout << std::round(idct[i][j]) << " ";
+            double shifted_val = idct[i][j] + 128;
+
+            int final_pixel = std::max(0, std::min(255, (int)std::round(shifted_val)));
+
+            outFile << final_pixel << " ";
+            std::cout << final_pixel << "\t";
         }
+        outFile << "\n";
         std::cout << std::endl;
     }
+
+    outFile.close();
 
     return 0;
 }
