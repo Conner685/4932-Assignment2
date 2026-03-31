@@ -69,8 +69,8 @@ int main() {
 
     for (int i = 0; i < 8; ++i) {
         for (int j = 0; j < 8; ++j) {
-            reconBlock[i][j] += 128;
-            std::cout << reconBlock[i][j] << " ";
+            idct[i][j] += 128;
+            std::cout << std::round(idct[i][j]) << " ";
         }
         std::cout << std::endl;
     }
