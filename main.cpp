@@ -49,6 +49,7 @@ int main() {
     }
 
     double idct[8][8] = {0};
+    double pi = 3.14159265358979323846;
     for (int i = 0; i < 8; ++i) {
         for (int j = 0; j < 8; ++j) {
             double sum = 0.0;
@@ -58,8 +59,8 @@ int main() {
                     double Cv = (v == 0) ? 1.0 / sqrt(2.0) : 1.0;
 
                     sum += (Cu * Cv / 4.0) *
-                           cos((2.0 * i + 1.0) * u * 3.14 / 16.0) *
-                           cos((2.0 * j + 1.0) * v * 3.14 / 16.0) *
+                           cos((2.0 * i + 1.0) * u * pi / 16.0) *
+                           cos((2.0 * j + 1.0) * v * pi / 16.0) *
                            reconBlock[u][v];
                 }
             }
@@ -84,6 +85,9 @@ std::vector<int> rlcDecoder(std::vector<std::pair<int, int>> sequence, int dc) {
     int count = 1;
 
     for (std::pair val : sequence) {
+        if (val.first == 0 && val.second == 0) {
+            break;
+        }
         for (int i = 0; i < val.first; ++i) {
             res.push_back(0);
             ++count;
@@ -92,7 +96,7 @@ std::vector<int> rlcDecoder(std::vector<std::pair<int, int>> sequence, int dc) {
         res.push_back(val.second);
     }
 
-    for (int i = 0; i < 64-count; ++i) {
+    while (res.size() < 64) {
         res.push_back(0);
     }
 
